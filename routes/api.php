@@ -1,34 +1,31 @@
 <?php
 
+use App\Http\Controllers\AsistenciaController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CursoController;
+use App\Http\Controllers\PendientesController;   // <- AGREGAR
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| API Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register API routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "api" middleware group. Make something great!
-|
-*/
+Route::post('/login', [AuthController::class, 'login']);
 
-// Public routes
-Route::prefix('auth')->group(function () {
-    Route::post('/login', [AuthController::class, 'login']);
-});
-
-// Protected routes (require authentication)
 Route::middleware('auth:sanctum')->group(function () {
-    // Auth routes
+
     Route::prefix('auth')->group(function () {
         Route::get('/me', [AuthController::class, 'me']);
         Route::post('/logout', [AuthController::class, 'logout']);
     });
 
-    // Admin-only routes (equipo_directivo)
+    Route::get('/cursos', [CursoController::class, 'index']);
+    Route::get('/cursos/{cursoId}/alumnos', [CursoController::class, 'alumnos']);
+
+    Route::post('/asistencia/clase', [AsistenciaController::class, 'guardarClase']);
+    Route::get('/asistencia', [AsistenciaController::class, 'obtener']);
+
+    // ✅ Pendientes endpoints (protegidos)
+    Route::get('/pendientes/test', [PendientesController::class, 'test']);
+    Route::get('/pendientes/resumen', [PendientesController::class, 'resumen']);
+
     Route::middleware('admin')->group(function () {
         Route::apiResource('users', UserController::class);
     });
