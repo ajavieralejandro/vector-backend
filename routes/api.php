@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\Api\V1\AlumnoController;
+use App\Http\Controllers\Api\V1\EscuelaController;
+use App\Http\Controllers\Api\V1\TrayectoriaController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -32,4 +35,16 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::middleware('admin')->group(function () {
         Route::apiResource('users', UserController::class);
     });
+});
+
+// V1 API Routes for School System
+Route::prefix('v1')->group(function () {
+    // Escuelas CRUD
+    Route::apiResource('escuelas', EscuelaController::class);
+
+    // Alumnos CRUD
+    Route::apiResource('alumnos', AlumnoController::class);
+
+    // Trayectorias CRUD
+    Route::apiResource('trayectorias', TrayectoriaController::class);
 });
